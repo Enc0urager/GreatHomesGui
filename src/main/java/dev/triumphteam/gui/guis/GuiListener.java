@@ -1,18 +1,18 @@
 /**
  * MIT License
- *
+ * <p>
  * Copyright (c) 2021 TriumphTeam
- *
+ * <p>
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
  * in the Software without restriction, including without limitation the rights
  * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
  * copies of the Software, and to permit persons to whom the Software is
  * furnished to do so, subject to the following conditions:
- *
+ * <p>
  * The above copyright notice and this permission notice shall be included in all
  * copies or substantial portions of the Software.
- *
+ * <p>
  * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
  * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
  * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
@@ -40,10 +40,9 @@ public final class GuiListener implements Listener {
      */
     @EventHandler
     public void onGuiClick(final InventoryClickEvent event) {
-        if (!(event.getInventory().getHolder() instanceof BaseGui)) return;
+        if (!(event.getInventory().getHolder() instanceof BaseGui gui)) return;
 
         // Gui
-        final BaseGui gui = (BaseGui) event.getInventory().getHolder();
 
         // Executes the outside click action
         final GuiAction<InventoryClickEvent> outsideClickAction = gui.getOutsideClickAction();
@@ -79,8 +78,7 @@ public final class GuiListener implements Listener {
         GuiItem guiItem;
 
         // Checks whether it's a paginated gui or not
-        if (gui instanceof PaginatedGui) {
-            final PaginatedGui paginatedGui = (PaginatedGui) gui;
+        if (gui instanceof PaginatedGui paginatedGui) {
 
             // Gets the gui item from the added items or the page items
             guiItem = paginatedGui.getGuiItem(event.getSlot());
@@ -105,10 +103,9 @@ public final class GuiListener implements Listener {
      */
     @EventHandler
     public void onGuiDrag(final InventoryDragEvent event) {
-        if (!(event.getInventory().getHolder() instanceof BaseGui)) return;
+        if (!(event.getInventory().getHolder() instanceof BaseGui gui)) return;
 
         // Gui
-        final BaseGui gui = (BaseGui) event.getInventory().getHolder();
 
         // Default click action and checks weather or not there is a default action and executes it
         final GuiAction<InventoryDragEvent> dragAction = gui.getDragAction();
@@ -122,10 +119,9 @@ public final class GuiListener implements Listener {
      */
     @EventHandler
     public void onGuiClose(final InventoryCloseEvent event) {
-        if (!(event.getInventory().getHolder() instanceof BaseGui)) return;
+        if (!(event.getInventory().getHolder() instanceof BaseGui gui)) return;
 
         // GUI
-        final BaseGui gui = (BaseGui) event.getInventory().getHolder();
 
         // The GUI action for closing
         final GuiAction<InventoryCloseEvent> closeAction = gui.getCloseGuiAction();
@@ -141,10 +137,9 @@ public final class GuiListener implements Listener {
      */
     @EventHandler
     public void onGuiOpen(final InventoryOpenEvent event) {
-        if (!(event.getInventory().getHolder() instanceof BaseGui)) return;
+        if (!(event.getInventory().getHolder() instanceof BaseGui gui)) return;
 
         // GUI
-        final BaseGui gui = (BaseGui) event.getInventory().getHolder();
 
         // The GUI action for opening
         final GuiAction<InventoryOpenEvent> openAction = gui.getOpenGuiAction();

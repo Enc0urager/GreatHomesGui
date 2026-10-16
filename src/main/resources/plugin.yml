@@ -2,7 +2,7 @@ name: GreatEssentialsGui
 version: '${project.version}'
 main: dev.enco.greatessentialsgui.Main
 api-version: '1.16'
-depend: [Essentials]
+depend: [ Essentials ]
 author: Encourager
 commands:
   greatessentialsgui:
@@ -11,4 +11,5 @@ commands:
       - essgui
       - essentialsgui
 libraries:
-  - com.github.ben-manes.caffeine:caffeine:3.2.2
+  - com.github.ben-manes.caffeine:caffeine:${caffeine.version}
+  - net.kyori:adventure-platform-bukkit:${adventure-platform.version}

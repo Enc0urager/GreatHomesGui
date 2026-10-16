@@ -44,13 +44,13 @@ public class ScrollingGui extends PaginatedGui {
     /**
      * Main constructor of the Scrolling GUI
      *
-     * @param rows       The rows the GUI should have
-     * @param pageSize   The Page size
-     * @param title      The title using {@link String}
-     * @param scrollType The {@link ScrollType}
+     * @param rows                 The rows the GUI should have
+     * @param pageSize             The Page size
+     * @param title                The title using {@link String}
+     * @param scrollType           The {@link ScrollType}
      * @param interactionModifiers A set containing the {@link InteractionModifier} this GUI should use
-     * @since 3.0.3
      * @author SecretX
+     * @since 3.0.3
      */
     public ScrollingGui(final int rows, final int pageSize, @NotNull final String title, @NotNull final ScrollType scrollType, @NotNull final Set<InteractionModifier> interactionModifiers) {
         super(rows, pageSize, title, interactionModifiers);

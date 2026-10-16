@@ -47,7 +47,7 @@ public final class SkullBuilder extends BaseItemBuilder<SkullBuilder> {
     /**
      * Sets the skull texture using a BASE64 string
      *
-     * @param texture The base64 texture
+     * @param texture   The base64 texture
      * @param profileId The unique id of the profile
      * @return {@link SkullBuilder}
      */

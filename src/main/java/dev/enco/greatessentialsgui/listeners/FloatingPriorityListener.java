@@ -5,6 +5,7 @@ import dev.enco.greatessentialsgui.Main;
 import dev.enco.greatessentialsgui.menus.KitPreviewMenu;
 import dev.enco.greatessentialsgui.menus.WarpsMenu;
 import dev.enco.greatessentialsgui.utils.Config;
+import it.unimi.dsi.fastutil.objects.ObjectSet;
 import lombok.Getter;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -77,17 +78,17 @@ public enum FloatingPriorityListener {
 
         public void listenCommand(PlayerCommandPreprocessEvent e) throws Exception {
             Player player = e.getPlayer();
-            var command = e.getMessage();
-            var homeCmds = config.getHomesOpenCommands();
-            var warpCmds = config.getWarpsOpenCommands();
-            var previewCmds = config.getPreviewOpenCommands();
-            var parts = command.split(" ");
+            String command = e.getMessage();
+            ObjectSet<String> homeCmds = config.getHomesOpenCommands();
+            ObjectSet<String> warpCmds = config.getWarpsOpenCommands();
+            ObjectSet<String> previewCmds = config.getPreviewOpenCommands();
+            String[] parts = command.split(" ");
             if (parts.length == 2 && previewCmds.contains(parts[0])) {
                 e.setCancelled(true);
-                var kitName = parts[1];
+                String kitName = parts[1];
                 if (essentials.getKits().getKitKeys().contains(kitName))
                     previewMenu.get(kitName).open(player);
-                else config.getKitNotAvailableActions().execute(player, null,  kitName);
+                else config.getKitNotAvailableActions().execute(player, null, kitName);
             }
             if (homeCmds.contains(command)) {
                 e.setCancelled(true);

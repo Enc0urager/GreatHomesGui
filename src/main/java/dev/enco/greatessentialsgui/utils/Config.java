@@ -27,7 +27,8 @@ import org.bukkit.configuration.file.FileConfiguration;
 import java.lang.reflect.Field;
 import java.util.Map;
 
-@RequiredArgsConstructor @Getter
+@RequiredArgsConstructor
+@Getter
 public class Config {
     public static String decimalFormat;
     private ObjectSet<String> homesOpenCommands, warpsOpenCommands, blacklistWarps, previewOpenCommands;
@@ -55,12 +56,12 @@ public class Config {
         ConfigurationSection section = config.getConfigurationSection("kit-names");
         section.getKeys(false).forEach(key -> kitNames.put(key, section.getString(key)));
         Colorizer.setColorizer(config.getString("colorizer"));
-        this.usingPapi = config.getBoolean("use-papi");
+        usingPapi = config.getBoolean("use-papi");
         this.kitNotAvailableActions = ActionFactory.from(config.getStringList("actions-on-kit-not-available"));
         this.incorrectUUID = Colorizer.colorize(config.getString("incorrect-uuid"));
         this.noPermsMessage = Colorizer.colorize(config.getString("no-perms"));
         this.priority = config.getString("event-priority");
-        this.decimalFormat = config.getString("decimal-format");
+        decimalFormat = config.getString("decimal-format");
         CommandMap map = getCommandMap();
         this.homesOpenCommands = new ObjectOpenHashSet<>(config.getStringList("homes-open-commands"));
         this.warpsOpenCommands = new ObjectOpenHashSet<>(config.getStringList("warps-open-commands"));
@@ -69,9 +70,9 @@ public class Config {
         registerCommands(map, warpsOpenCommands, false);
         registerCommands(map, previewOpenCommands, true);
         this.blacklistWarps = new ObjectOpenHashSet<>(config.getStringList("black-list-warps"));
-        var worldsSection = config.getConfigurationSection("worlds-translations");
+        ConfigurationSection worldsSection = config.getConfigurationSection("worlds-translations");
         worldsSection.getKeys(false).forEach(world -> {
-            var translation = Colorizer.colorize(worldsSection.getString(world));
+            String translation = Colorizer.colorize(worldsSection.getString(world));
             this.worldsTranslations.put(world, translation);
         });
         loadHomesGui();
@@ -85,17 +86,17 @@ public class Config {
     }
 
     private void loadHomesGui() {
-        var section = config.getConfigurationSection("homes-menu");
+        ConfigurationSection section = config.getConfigurationSection("homes-menu");
         this.homesGui = buildMenuContext(section, "home-item");
     }
 
     private void loadWarpsGui() {
-        var section = config.getConfigurationSection("warps-menu");
+        ConfigurationSection section = config.getConfigurationSection("warps-menu");
         this.warpsGui = buildMenuContext(section, "warp-item");
     }
 
     private void loadKitPreviewGui() {
-        var section = config.getConfigurationSection("kitpreview-menu");
+        ConfigurationSection section = config.getConfigurationSection("kitpreview-menu");
         this.kitPreviewGui = buildMenuContext(section, null);
     }
 
@@ -106,7 +107,7 @@ public class Config {
             menuItem = buildItem(section.getConfigurationSection(extraItemPath));
             emptyItem = buildItem(section.getConfigurationSection("empty-item"));
         }
-        var itemsSection = section.getConfigurationSection("items");
+        ConfigurationSection itemsSection = section.getConfigurationSection("items");
         return new MenuContext(
                 Colorizer.colorize(section.getString("title")),
                 SlotsParser.parse(section.getString("border")),
@@ -123,7 +124,7 @@ public class Config {
         ObjectSet<MenuItem> menuItems = new ObjectOpenHashSet<>();
         if (itemsSection != null && !itemsSection.getKeys(false).isEmpty()) {
             itemsSection.getKeys(false).forEach(item -> {
-                var itemSection = itemsSection.getConfigurationSection(item);
+                ConfigurationSection itemSection = itemsSection.getConfigurationSection(item);
                 menuItems.add(buildItem(itemSection));
             });
         }

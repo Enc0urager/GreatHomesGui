@@ -24,7 +24,7 @@ public class ReloadCommand implements CommandExecutor, TabCompleter {
             sender.sendMessage(config.getNoPermsMessage());
             return true;
         }
-        var start = System.currentTimeMillis();
+        long start = System.currentTimeMillis();
         plugin.reloadConfig();
         config.load();
         plugin.getHomesMenu().setHomesGui(config.getHomesGui());

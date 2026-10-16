@@ -11,13 +11,18 @@ import dev.enco.greatessentialsgui.utils.Config;
 import dev.enco.greatessentialsgui.utils.Placeholders;
 import dev.enco.greatessentialsgui.utils.logger.Logger;
 import dev.triumphteam.gui.builder.item.ItemBuilder;
+import dev.triumphteam.gui.guis.GuiItem;
 import dev.triumphteam.gui.guis.PaginatedGui;
+import it.unimi.dsi.fastutil.objects.Object2ObjectMap;
+import it.unimi.dsi.fastutil.objects.ObjectSet;
 import lombok.Setter;
 import net.ess3.api.InvalidWorldException;
 import org.bukkit.Bukkit;
+import org.bukkit.Location;
 import org.bukkit.entity.HumanEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.ItemMeta;
 
 public class WarpsMenu {
     private final Config config;
@@ -38,10 +43,10 @@ public class WarpsMenu {
     }
 
     public void update() {
-        var viewers = cachedGui.getInventory().getViewers().toArray(new HumanEntity[0]);
-        for (var v : viewers) v.closeInventory();
+        HumanEntity[] viewers = cachedGui.getInventory().getViewers().toArray(new HumanEntity[0]);
+        for (HumanEntity v : viewers) v.closeInventory();
         setGui();
-        for (var v : viewers) cachedGui.open(v);
+        for (HumanEntity v : viewers) cachedGui.open(v);
     }
 
     public void setGui() {
@@ -52,10 +57,10 @@ public class WarpsMenu {
     }
 
     private void setWarps(PaginatedGui gui) {
-        var warpMenuItem = warpsGui.extraItem();
-        var warps = essentials.getWarps();
-        var blacklist = config.getBlacklistWarps();
-        var translations = config.getWorldsTranslations();
+        MenuItem warpMenuItem = warpsGui.extraItem();
+        Warps warps = essentials.getWarps();
+        ObjectSet<String> blacklist = config.getBlacklistWarps();
+        Object2ObjectMap<String, String> translations = config.getWorldsTranslations();
 
         int[] index = {0};
 
@@ -65,13 +70,13 @@ public class WarpsMenu {
                     index[0]++;
 
                     try {
-                        var location = warps.getWarp(key);
-                        var item = new ItemStack(warpMenuItem.itemStack());
-                        var meta = item.getItemMeta();
+                        Location location = warps.getWarp(key);
+                        ItemStack item = new ItemStack(warpMenuItem.itemStack());
+                        ItemMeta meta = item.getItemMeta();
 
                         String owner = getWarpOwner(key, warps);
-                        var worldName = location.getWorld().getName();
-                        var world = translations.getOrDefault(worldName, worldName);
+                        String worldName = location.getWorld().getName();
+                        String world = translations.getOrDefault(worldName, worldName);
 
                         String[] replacement = {String.valueOf(index[0]), key, world, owner, Placeholders.format(location.getX()),
                                 Placeholders.format(location.getY()), Placeholders.format(location.getZ())};
@@ -82,7 +87,7 @@ public class WarpsMenu {
                         );
                         item.setItemMeta(meta);
 
-                        var guiItem = ItemBuilder.from(item).asGuiItem(e -> {
+                        GuiItem guiItem = ItemBuilder.from(item).asGuiItem(e -> {
                             Player player = (Player) e.getWhoClicked();
                             if (e.isLeftClick()) {
                                 warpMenuItem.leftClickActions().execute(player, gui, key);
@@ -91,13 +96,16 @@ public class WarpsMenu {
                             }
                         });
                         gui.addItem(guiItem);
-                    } catch (WarpNotFoundException | InvalidWorldException e) {
+                    } catch (Exception e) {
+                        if (!(e instanceof WarpNotFoundException) && !(e instanceof InvalidWorldException)) {
+                            throw (RuntimeException) e;
+                        }
                         Logger.warn("An error occurred while gets warp location " + e);
                     }
                 });
         if (index[0] == 0) {
             MenuItem emptyItem = warpsGui.emptyItem();
-            var guiItem = ItemBuilder.from(emptyItem.itemStack()).asGuiItem(e -> {
+            GuiItem guiItem = ItemBuilder.from(emptyItem.itemStack()).asGuiItem(e -> {
                 Player player = (Player) e.getWhoClicked();
                 if (e.isLeftClick()) {
                     emptyItem.leftClickActions().execute(player, gui);
@@ -105,7 +113,7 @@ public class WarpsMenu {
                     emptyItem.rightClickActions().execute(player, gui);
                 }
             });
-            for (var slot : emptyItem.slots()) gui.setItem(slot, guiItem);
+            for (int slot : emptyItem.slots()) gui.setItem(slot, guiItem);
         }
     }
 

@@ -10,7 +10,8 @@ public final class TriumphGui {
     // The plugin instance for registering the event and for the close delay.
     private static Plugin PLUGIN = null;
 
-    private TriumphGui() {}
+    private TriumphGui() {
+    }
 
     public static void init(final @NotNull Plugin plugin) {
         PLUGIN = plugin;

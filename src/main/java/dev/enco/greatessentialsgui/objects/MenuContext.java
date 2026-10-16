@@ -10,4 +10,5 @@ public record MenuContext(
         MenuItem extraItem,
         MenuItem emptyItem,
         ObjectSet<MenuItem> menuItems
-) {}
+) {
+}

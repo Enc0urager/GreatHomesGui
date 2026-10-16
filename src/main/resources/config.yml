@@ -58,8 +58,8 @@ homes-menu:
       - '&fПКМ - Удалить точку дома'
       - ''
     model-data: 0
-    enchantments: []
-    item-flags: []
+    enchantments: [ ]
+    item-flags: [ ]
     on-left-click:
       - '[PLAYER] /home {0}'
     on-right-click:
@@ -70,22 +70,22 @@ homes-menu:
     amount: 1
     slots: 22
     name: '&cНет точек дома'
-    lore: []
+    lore: [ ]
     model-data: 0
-    enchantments: []
-    item-flags: []
-    on-left-click: []
-    on-right-click: []
+    enchantments: [ ]
+    item-flags: [ ]
+    on-left-click: [ ]
+    on-right-click: [ ]
   items:
     exit-item:
       slots: 49
       amount: 1
       name: '&cВыйти'
-      lore: []
+      lore: [ ]
       material: basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvM2VkMWFiYTczZjYzOWY0YmM0MmJkNDgxOTZjNzE1MTk3YmUyNzEyYzNiOTYyYzk3ZWJmOWU5ZWQ4ZWZhMDI1In19fQ==
       model-data: 0
-      enchantments: []
-      item-flags: []
+      enchantments: [ ]
+      item-flags: [ ]
       on-left-click:
         - '[SOUND] ENTITY_ENDERMAN_TELEPORT;1.0F;1.0F'
         - '[CLOSE]'
@@ -130,15 +130,15 @@ homes-menu:
       slots: 0-9,17,18,26,27,35,36,44-47,51-53
       name: '&r'
       amount: 1
-      lore: []
+      lore: [ ]
       material: ORANGE_STAINED_GLASS_PANE
       model-data: 0
       enchantments:
         - MENDING;1
       item-flags:
         - HIDE_ENCHANTS
-      on-left-click: []
-      on-right-click: []
+      on-left-click: [ ]
+      on-right-click: [ ]
 warps-menu:
   rows: 6
   title: '&8Варпы {0}/{1}'
@@ -157,11 +157,11 @@ warps-menu:
       - '&fЛКМ - Телепортироваться на варп'
       - ''
     model-data: 0
-    enchantments: []
-    item-flags: []
+    enchantments: [ ]
+    item-flags: [ ]
     on-left-click:
       - '[PLAYER] /warp {0}'
-    on-right-click: []
+    on-right-click: [ ]
   empty-item:
     material: BARRIER
     amount: 1

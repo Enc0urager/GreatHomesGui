@@ -12,8 +12,8 @@ import java.util.Map;
 public class EnchantsParser {
     public Map<Enchantment, Integer> parse(List<String> settings) {
         Map<Enchantment, Integer> map = new HashMap<>();
-        for (var s : settings) {
-            var enchStr = s.split(";");
+        for (String s : settings) {
+            String[] enchStr = s.split(";");
             Enchantment enchantment = Enchantment.MENDING;
             int level = 1;
             try {

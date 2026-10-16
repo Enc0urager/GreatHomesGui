@@ -20,6 +20,7 @@ import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
 
 import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -38,12 +39,12 @@ public class KitPreviewMenu {
 
     private SerializationProvider init() throws NoSuchMethodException, InvocationTargetException, IllegalAccessException {
         try {
-            return essentials.getSerializationProvider();
-        } catch (NoSuchMethodError e) {
+            return (SerializationProvider) essentials.getClass().getMethod("getSerializationProvider").invoke(essentials);
+        } catch (NoSuchMethodException e) {
             Logger.info("Обнаружен dev билд");
-            var method = essentials.getClass().getMethod("getProviders");
-            var providers = method.invoke(essentials);
-            var getMethod = providers.getClass().getMethod("get", Class.class);
+            Method method = essentials.getClass().getMethod("getProviders");
+            Object providers = method.invoke(essentials);
+            Method getMethod = providers.getClass().getMethod("get", Class.class);
             return (SerializationProvider) getMethod.invoke(providers, SerializationProvider.class);
         }
     }
@@ -56,7 +57,7 @@ public class KitPreviewMenu {
 
     @SneakyThrows
     private PaginatedGui create(String kitName) {
-        var gui = DefaultGuiBuilder.buildDefault(context, kitName);
+        PaginatedGui gui = DefaultGuiBuilder.buildDefault(context, kitName);
         gui.setId("kit " + kitName);
         setKitItems(gui, kitName);
         DefaultGuiBuilder.updateTitle(context, gui, config.getKitName(kitName));
@@ -64,7 +65,7 @@ public class KitPreviewMenu {
     }
 
     private void setKitItems(PaginatedGui gui, String kitName) throws Exception {
-        for (var item : getKitItems(kitName)) gui.addItem(ItemBuilder.from(item).asGuiItem());
+        for (ItemStack item : getKitItems(kitName)) gui.addItem(ItemBuilder.from(item).asGuiItem());
     }
 
     private List<ItemStack> getKitItems(String kitName) throws Exception {
@@ -78,7 +79,7 @@ public class KitPreviewMenu {
             if (item.startsWith(currencySymbol) || item.startsWith("/")) continue;
 
             if (item.startsWith("slot:")) {
-                int spaceIndex = item.indexOf(" ");
+                int spaceIndex = item.indexOf(' ');
                 if (spaceIndex != -1) {
                     item = item.substring(spaceIndex + 1);
                 }

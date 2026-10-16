@@ -9,10 +9,10 @@ public class SlotsParser {
     public int[] parse(String settings) {
         if (settings == null) return null;
         IntList result = new IntArrayList();
-        var parts = settings.split(",");
+        String[] parts = settings.split(",");
         for (String part : parts) {
             if (part.contains("-")) {
-                var range = part.split("-");
+                String[] range = part.split("-");
                 int start = Integer.parseInt(range[0]);
                 int end = Integer.parseInt(range[1]);
                 for (int i = start; i <= end; i++) {

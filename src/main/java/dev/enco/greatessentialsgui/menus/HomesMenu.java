@@ -11,11 +11,15 @@ import dev.enco.greatessentialsgui.objects.MenuItem;
 import dev.enco.greatessentialsgui.utils.Config;
 import dev.enco.greatessentialsgui.utils.Placeholders;
 import dev.triumphteam.gui.builder.item.ItemBuilder;
+import dev.triumphteam.gui.guis.GuiItem;
 import dev.triumphteam.gui.guis.PaginatedGui;
+import it.unimi.dsi.fastutil.objects.Object2ObjectMap;
 import lombok.Setter;
 import org.bukkit.Bukkit;
+import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.ItemMeta;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -43,8 +47,8 @@ public class HomesMenu {
     }
 
     public PaginatedGui create(Player player) {
-        var user = essentials.getUser(player);
-        var gui = DefaultGuiBuilder.buildDefault(homesGui, "");
+        User user = essentials.getUser(player);
+        PaginatedGui gui = DefaultGuiBuilder.buildDefault(homesGui, "");
         gui.setId("homes");
         setHomes(gui, user, player);
         DefaultGuiBuilder.updateTitle(homesGui, gui, "");
@@ -61,29 +65,29 @@ public class HomesMenu {
     }
 
     private void setHomes(PaginatedGui gui, User user, Player player) {
-        var homeMenuItem = homesGui.extraItem();
-        var homes = user.getHomes();
+        MenuItem homeMenuItem = homesGui.extraItem();
+        List<String> homes = user.getHomes();
         if (homes.isEmpty()) {
             MenuItem emptyItem = homesGui.emptyItem();
-            var guiItem = ItemBuilder.from(emptyItem.itemStack()).asGuiItem(e -> {
+            GuiItem guiItem = ItemBuilder.from(emptyItem.itemStack()).asGuiItem(e -> {
                 if (e.isLeftClick()) {
                     emptyItem.leftClickActions().execute(player, gui);
                 } else if (e.isRightClick()) {
                     emptyItem.rightClickActions().execute(player, gui);
                 }
             });
-            for (var slot : emptyItem.slots()) gui.setItem(slot, guiItem);
+            for (int slot : emptyItem.slots()) gui.setItem(slot, guiItem);
             return;
         }
         for (int i = 0; i < homes.size(); i++) {
-            var key = homes.get(i);
-            var location = user.getHome(key);
+            String key = homes.get(i);
+            Location location = user.getHome(key);
             int num = i + 1;
-            var item = new ItemStack(homeMenuItem.itemStack());
-            var meta = item.getItemMeta();
-            var translations = config.getWorldsTranslations();
-            var worldName = location.getWorld().getName();
-            var world = translations.getOrDefault(worldName, worldName);
+            ItemStack item = new ItemStack(homeMenuItem.itemStack());
+            ItemMeta meta = item.getItemMeta();
+            Object2ObjectMap<String, String> translations = config.getWorldsTranslations();
+            String worldName = location.getWorld().getName();
+            String world = translations.getOrDefault(worldName, worldName);
             String[] replacement = {String.valueOf(num), key,
                     Placeholders.format(location.getX()),
                     Placeholders.format(location.getY()),
@@ -92,11 +96,11 @@ public class HomesMenu {
             };
             meta.setDisplayName(Placeholders.replaceInMessage(player, meta.getDisplayName(), replacement));
             List<String> newLore = new ArrayList<>();
-            for (var s : meta.getLore())
+            for (String s : meta.getLore())
                 newLore.add(Placeholders.replaceInMessage(player, s, replacement));
             meta.setLore(newLore);
             item.setItemMeta(meta);
-            var guiItem = ItemBuilder.from(item).asGuiItem(e -> {
+            GuiItem guiItem = ItemBuilder.from(item).asGuiItem(e -> {
                 if (e.isLeftClick()) {
                     homeMenuItem.leftClickActions().execute(player, gui, key);
                 } else if (e.isRightClick()) {

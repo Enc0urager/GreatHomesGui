@@ -12,8 +12,8 @@ import java.util.Locale;
 
 @UtilityClass
 public class Placeholders {
-    private static final DecimalFormatSymbols symbols = new DecimalFormatSymbols(Locale.US);
-    private static final DecimalFormat df = new DecimalFormat("#.#", symbols);
+    private final DecimalFormatSymbols symbols = new DecimalFormatSymbols(Locale.US);
+    private final DecimalFormat df = new DecimalFormat("#.#", symbols);
 
     public String replaceInMessage(Player player, String s, String... replacement) {
         return replace(player, MessageFormat.format(s, replacement));

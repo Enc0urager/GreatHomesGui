@@ -12,6 +12,8 @@ import dev.enco.greatessentialsgui.utils.logger.Logger;
 import lombok.Getter;
 import lombok.Setter;
 import org.bukkit.Bukkit;
+import org.bukkit.command.PluginCommand;
+import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.lang.reflect.InvocationTargetException;
@@ -48,11 +50,11 @@ public final class Main extends JavaPlugin {
             Logger.warn("Неизвестный приоритет слушателя, используем HIGHEST");
             listener = FloatingPriorityListener.HIGHEST;
         }
-        var pm = this.getServer().getPluginManager();
+        PluginManager pm = this.getServer().getPluginManager();
         pm.registerEvents(listener.getListener(), this);
         pm.registerEvents(new EssentialsListener(homesMenu, warpsMenu), this);
-        var reloadCommand = new ReloadCommand(this, pluginConfig);
-        var command = getCommand("greatessentialsgui");
+        ReloadCommand reloadCommand = new ReloadCommand(this, pluginConfig);
+        PluginCommand command = getCommand("greatessentialsgui");
         command.setExecutor(reloadCommand);
         command.setTabCompleter(reloadCommand);
         Logger.info("Плагин GreatEssentialsGui успешно включён");
